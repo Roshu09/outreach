@@ -54,9 +54,10 @@ router.post("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
   if (!validId(req.params.id)) return res.status(404).json({ error: "Draft not found" });
-  const { subject, body, status } = req.body || {};
+  const { subject, body, status, note } = req.body || {};
   const update = {};
   if (typeof subject === "string") update.subject = subject.slice(0, 200);
+  if (typeof note === "string") update.note = note.slice(0, 300);
   if (typeof body === "string") update.body = body.slice(0, 3000);
   if (["draft", "test_sent", "replied", "no_reply"].includes(status)) {
     update.status = status;

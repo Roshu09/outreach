@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Matches from "./pages/Matches.jsx";
 import Profile from "./pages/Profile.jsx";
 import Drafts from "./pages/Drafts.jsx";
+import Overview from "./pages/Overview.jsx";
+import Tracker from "./pages/Tracker.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const PAGES = ["Overview", "Matches", "Drafts", "Tracker", "My Profile"];
@@ -9,7 +11,7 @@ const PAGES = ["Overview", "Matches", "Drafts", "Tracker", "My Profile"];
 export default function App() {
   const [page, setPage] = useState("Overview");
   const [draftFor, setDraftFor] = useState(null);
-  const [status, setStatus] = useState("Checking server...");
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     fetch(`${API_URL}/api/health`)
@@ -17,7 +19,7 @@ export default function App() {
         if (!res.ok) throw new Error();
         return res.json();
       })
-      .then((data) => setStatus(`API ${data.api}, database ${data.database}`))
+      .then((data) => setStatus(data.database === "connected" ? "" : "The database is not connected."))
       .catch(() => setStatus("Cannot reach the API"));
   }, []);
 
@@ -41,7 +43,15 @@ export default function App() {
       </aside>
       <main className="flex-1 p-8">
         <h1 className="text-2xl font-semibold">{page}</h1>
-        <p className="mt-2 text-sm text-stone-500">{status}</p>
+        {status && <p className="mt-2 text-sm text-amber-700">{status}</p>}
+        {page === "Overview" && (
+          <Overview
+            apiUrl={API_URL}
+            onNavigate={setPage}
+            onWrite={(id) => { setDraftFor(id); setPage("Drafts"); }}
+          />
+        )}
+        {page === "Tracker" && <Tracker apiUrl={API_URL} />}
         {page === "Matches" && (
           <Matches apiUrl={API_URL} onWrite={(id) => { setDraftFor(id); setPage("Drafts"); }} />
         )}

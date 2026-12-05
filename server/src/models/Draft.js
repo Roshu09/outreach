@@ -11,6 +11,7 @@ const draftSchema = new mongoose.Schema(
     method: { type: String, enum: ["ai", "template"] },
     status: { type: String, enum: ["draft", "test_sent", "replied", "no_reply"], default: "draft" },
     testSentAt: Date,
+    note: String,
   },
   { timestamps: true }
 );
