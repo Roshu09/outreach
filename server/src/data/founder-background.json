@@ -1,0 +1,7 @@
+[
+  { "startup": "Facets.cloud", "name": "Pravanjan Choudhury", "background": ["Previously CTO at Capillary Technologies"], "source": "https://facets.cloud/company" },
+  { "startup": "Facets.cloud", "name": "Anshul Sao", "background": ["Previously Chief Architect at Capillary Technologies"], "source": "https://facets.cloud/company" },
+  { "startup": "Last9", "name": "Nishant Modak", "background": ["Three-time founder CEO", "18 years in software leadership"], "source": "https://last9.io/about-us/" },
+  { "startup": "Last9", "name": "Aditya Godbole", "background": ["Previously sold a company to DataStax", "Engineering leadership at Ooyala and DataStax"], "source": "https://last9.io/about-us/" },
+  { "startup": "Middleware", "name": "Laduram Vishnoi", "background": ["Previously co-founded Acquire.io"], "source": "https://www.ycombinator.com/companies/middleware" }
+]

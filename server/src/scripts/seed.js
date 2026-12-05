@@ -31,5 +31,16 @@ for (const { founders, ...fields } of data) {
 await Founder.deleteMany({ startup: { $nin: keep } });
 await Startup.deleteMany({ _id: { $nin: keep } });
 
+// Founder background, only where a source states it
+const backgroundFile = new URL("../data/founder-background.json", import.meta.url);
+for (const item of JSON.parse(await readFile(backgroundFile, "utf8"))) {
+  const startup = await Startup.findOne({ name: item.startup });
+  if (!startup) continue;
+  await Founder.updateOne(
+    { startup: startup._id, name: item.name },
+    { background: item.background, backgroundSource: item.source }
+  );
+}
+
 console.log(`Seeded ${keep.length} startups`);
 await mongoose.disconnect();

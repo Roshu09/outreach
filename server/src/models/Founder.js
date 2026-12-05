@@ -5,6 +5,8 @@ const founderSchema = new mongoose.Schema(
     startup: { type: mongoose.Schema.Types.ObjectId, ref: "Startup", required: true },
     name: { type: String, required: true, trim: true },
     role: String,
+    background: [String],
+    backgroundSource: String,
     email: String,
     emailSource: String,
     emailConfidence: { type: String, enum: ["unknown", "guessed", "public"], default: "unknown" },

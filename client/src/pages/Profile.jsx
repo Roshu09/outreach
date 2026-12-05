@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { clientId } from "../lib/clientId.js";
 
 const LISTS = [
   ["education", "Education"],
@@ -11,17 +12,6 @@ const TEXTS = [
   ["location", "Location"],
   ["lookingFor", "Looking for"],
 ];
-
-function getClientId() {
-  try {
-    let id = localStorage.getItem("clientId");
-    if (!id) localStorage.setItem("clientId", (id = crypto.randomUUID()));
-    return id;
-  } catch {
-    return crypto.randomUUID();
-  }
-}
-const clientId = getClientId();
 
 // Lists are edited as one item per line
 const toForm = (p) => ({
