@@ -21,7 +21,7 @@ function Section({ title, children }) {
   );
 }
 
-export default function Matches({ apiUrl }) {
+export default function Matches({ apiUrl, onWrite }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -86,6 +86,13 @@ export default function Matches({ apiUrl }) {
               <h2 className="text-lg font-semibold">{person.name}</h2>
               <p className="text-sm text-stone-500">{person.role}, {person.startup.name}</p>
             </div>
+            <button
+              disabled={!data.hasProfile}
+              onClick={() => onWrite(person._id)}
+              className="w-full rounded-md bg-teal-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+            >
+              Write email
+            </button>
             <Section title="Why you match">
               {person.reasons.length ? (
                 <ul className="space-y-1 text-sm">{person.reasons.map((r) => <li key={r}>{r}</li>)}</ul>

@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import Matches from "./pages/Matches.jsx";
 import Profile from "./pages/Profile.jsx";
+import Drafts from "./pages/Drafts.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const PAGES = ["Overview", "Matches", "Drafts", "Tracker", "My Profile"];
 
 export default function App() {
   const [page, setPage] = useState("Overview");
+  const [draftFor, setDraftFor] = useState(null);
   const [status, setStatus] = useState("Checking server...");
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export default function App() {
           {PAGES.map((name) => (
             <button
               key={name}
-              onClick={() => setPage(name)}
+              onClick={() => { setDraftFor(null); setPage(name); }}
               className={`block w-full rounded-md px-3 py-2 text-left text-sm ${
                 page === name ? "bg-teal-50 text-teal-800" : "text-stone-600 hover:bg-stone-100"
               }`}
@@ -40,7 +42,10 @@ export default function App() {
       <main className="flex-1 p-8">
         <h1 className="text-2xl font-semibold">{page}</h1>
         <p className="mt-2 text-sm text-stone-500">{status}</p>
-        {page === "Matches" && <Matches apiUrl={API_URL} />}
+        {page === "Matches" && (
+          <Matches apiUrl={API_URL} onWrite={(id) => { setDraftFor(id); setPage("Drafts"); }} />
+        )}
+        {page === "Drafts" && <Drafts apiUrl={API_URL} founderId={draftFor} />}
         {page === "My Profile" && <Profile apiUrl={API_URL} />}
       </main>
     </div>
