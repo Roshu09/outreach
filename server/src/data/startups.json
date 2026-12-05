@@ -1,0 +1,200 @@
+[
+  {
+    "name": "SigNoz",
+    "website": "https://signoz.io",
+    "description": "Open-source, OpenTelemetry-native observability platform",
+    "sector": "DevOps",
+    "city": "",
+    "whyWorkHere": "",
+    "sources": [
+      "https://signoz.io/about-us/"
+    ],
+    "founders": [
+      {
+        "name": "Pranay Prateek",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Ankit Nayan",
+        "role": "Co-founder & CTO"
+      }
+    ]
+  },
+  {
+    "name": "Appsmith",
+    "website": "https://www.appsmith.com",
+    "description": "Open-source low-code platform for internal tools",
+    "sector": "Developer tools",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.insightpartners.com/ideas/appsmith-raises-41-million-to-scale-open-source-platform/"
+    ],
+    "founders": [
+      {
+        "name": "Abhishek Nayak",
+        "role": "Co-founder & CEO"
+      }
+    ]
+  },
+  {
+    "name": "ToolJet",
+    "website": "https://www.tooljet.com",
+    "description": "Open-source low-code platform for internal business tools",
+    "sector": "Developer tools",
+    "city": "",
+    "whyWorkHere": "",
+    "sources": [
+      "https://india.entrepreneur.com/finance/tooljet-raises-15-million-in-seed-funding/412719"
+    ],
+    "founders": [
+      {
+        "name": "Navaneeth PK",
+        "role": "Founder & CEO"
+      }
+    ]
+  },
+  {
+    "name": "Devtron",
+    "website": "https://devtron.ai",
+    "description": "Open-source DevOps platform for Kubernetes",
+    "sector": "DevOps",
+    "city": "Gurugram",
+    "whyWorkHere": "",
+    "sources": [
+      "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes"
+    ],
+    "founders": [
+      {
+        "name": "Prashant Ghildiyal",
+        "role": "Co-founder"
+      },
+      {
+        "name": "Nishant Kumar",
+        "role": "Co-founder"
+      },
+      {
+        "name": "Rajesh Razdan",
+        "role": "Co-founder"
+      }
+    ]
+  },
+  {
+    "name": "TrueFoundry",
+    "website": "https://www.truefoundry.com",
+    "description": "Platform to deploy and manage ML and LLM applications",
+    "sector": "AI infrastructure",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.business-standard.com/companies/start-ups/truefoundry-secures-19-million-to-transform-ai-deployment-at-scale-125020601896_1.html"
+    ],
+    "founders": [
+      {
+        "name": "Nikunj Bajaj",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Abhishek Choudhary",
+        "role": "Co-founder & CTO"
+      }
+    ]
+  },
+  {
+    "name": "Composio",
+    "website": "https://composio.dev",
+    "description": "Infrastructure that connects AI agents to business apps",
+    "sector": "AI infrastructure",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://entrackr.com/news/agentic-ai-startup-composio-raises-25-mn-led-by-lightspeed-9525112"
+    ],
+    "founders": [
+      {
+        "name": "Soham Ganatra",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Karan Vaidya",
+        "role": "Co-founder"
+      }
+    ]
+  },
+  {
+    "name": "Last9",
+    "website": "https://last9.io",
+    "description": "Unified observability platform for logs, traces and metrics",
+    "sector": "DevOps",
+    "city": "",
+    "whyWorkHere": "",
+    "sources": [
+      "https://last9.io/about-us/"
+    ],
+    "founders": [
+      {
+        "name": "Nishant Modak",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Aditya Godbole",
+        "role": "CTO"
+      }
+    ]
+  },
+  {
+    "name": "Facets.cloud",
+    "website": "https://facets.cloud",
+    "description": "Infrastructure delivery platform for developers",
+    "sector": "Cloud platform",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://facets.cloud/company"
+    ],
+    "founders": [
+      {
+        "name": "Pravanjan Choudhury",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Anshul Sao",
+        "role": "Co-founder & CTO"
+      }
+    ]
+  },
+  {
+    "name": "Atomicwork",
+    "website": "https://www.atomicwork.com",
+    "description": "AI-native IT service management platform",
+    "sector": "AI SaaS",
+    "city": "",
+    "whyWorkHere": "",
+    "sources": [
+      "https://inc42.com/buzz/enterprise-ai-startup-atomicwork-bags-funding-25-mn-to-launch-agentic-models"
+    ],
+    "founders": [
+      {
+        "name": "Vijay Rayapati",
+        "role": "Co-founder & CEO"
+      }
+    ]
+  },
+  {
+    "name": "Middleware",
+    "website": "https://middleware.io",
+    "description": "AI-based full-stack observability platform",
+    "sector": "DevOps",
+    "city": "",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/middleware"
+    ],
+    "founders": [
+      {
+        "name": "Laduram Vishnoi",
+        "role": "Founder & CEO"
+      }
+    ]
+  }
+]
