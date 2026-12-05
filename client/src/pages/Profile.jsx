@@ -65,6 +65,23 @@ export default function Profile({ apiUrl }) {
     run(() => call("/extract", { method: "POST", body }), "Facts extracted. Check them before saving.");
   }
 
+  // A made-up person, so the flow can be tried without uploading a CV
+  function useSample() {
+    const sample = {
+      name: "Sample Student",
+      location: "Bengaluru",
+      lookingFor: "Full stack or DevOps internship",
+      education: ["MCA (sample)"],
+      companies: [],
+      skills: ["React", "Node.js", "MongoDB", "Docker", "AWS"],
+      interests: ["developer tools", "cloud"],
+    };
+    run(
+      () => call("", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sample) }),
+      "Sample profile loaded. Open Matches to see the ranking."
+    );
+  }
+
   function save(e) {
     e.preventDefault();
     const body = { ...form };
@@ -96,6 +113,11 @@ export default function Profile({ apiUrl }) {
           Your CV file is not stored. Email and phone patterns are removed before the text is sent to an AI service.
         </p>
         <button disabled={busy} className={button}>{busy ? "Working..." : "Extract facts"}</button>
+        {!form && (
+          <button type="button" disabled={busy} onClick={useSample} className="ml-3 text-sm text-teal-700 underline">
+            Try a sample profile
+          </button>
+        )}
         {message && <p role="status" className="text-sm text-stone-600">{message}</p>}
       </form>
 

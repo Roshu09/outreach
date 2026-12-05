@@ -22,7 +22,7 @@ export default function Overview({ apiUrl, onNavigate, onWrite }) {
     ["Startups", new Set(matches.map((m) => m.startup._id)).size],
     ["Matched founders", matches.filter((m) => m.score > 0).length],
     ["Emails written", drafts.length],
-    ["Test sent", count("test_sent")],
+    ["Test sent", drafts.filter((d) => d.testSentAt).length],
     ["Replied", count("replied")],
   ];
 

@@ -24,15 +24,16 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="w-52 border-r border-stone-200 bg-white p-3">
+    <div className="min-h-screen md:flex">
+      <aside className="border-b border-stone-200 bg-white p-3 md:w-52 md:shrink-0 md:border-b-0 md:border-r">
         <p className="px-3 py-2 font-semibold">Startup Outreach</p>
-        <nav className="mt-3 space-y-1">
+        <nav className="mt-2 flex gap-1 overflow-x-auto md:mt-3 md:block md:space-y-1">
           {PAGES.map((name) => (
             <button
               key={name}
               onClick={() => { setDraftFor(null); setPage(name); }}
-              className={`block w-full rounded-md px-3 py-2 text-left text-sm ${
+              aria-current={page === name ? "page" : undefined}
+              className={`block shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-left text-sm md:w-full ${
                 page === name ? "bg-teal-50 text-teal-800" : "text-stone-600 hover:bg-stone-100"
               }`}
             >
@@ -41,7 +42,7 @@ export default function App() {
           ))}
         </nav>
       </aside>
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 p-4 md:p-8">
         <h1 className="text-2xl font-semibold">{page}</h1>
         {status && <p className="mt-2 text-sm text-amber-700">{status}</p>}
         {page === "Overview" && (
