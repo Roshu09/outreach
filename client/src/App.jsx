@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Matches from "./pages/Matches.jsx";
+import Profile from "./pages/Profile.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const PAGES = ["Overview", "Matches", "Drafts", "Tracker", "My Profile"];
@@ -40,6 +41,7 @@ export default function App() {
         <h1 className="text-2xl font-semibold">{page}</h1>
         <p className="mt-2 text-sm text-stone-500">{status}</p>
         {page === "Matches" && <Matches apiUrl={API_URL} />}
+        {page === "My Profile" && <Profile apiUrl={API_URL} />}
       </main>
     </div>
   );
