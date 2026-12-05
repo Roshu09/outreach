@@ -4,8 +4,12 @@ import mongoose from "mongoose";
 import Startup from "../models/Startup.js";
 import Founder from "../models/Founder.js";
 
-const file = new URL("../data/startups.json", import.meta.url);
-const data = JSON.parse(await readFile(file, "utf8"));
+const files = ["startups.json", "startups-extra.json"];
+const data = (
+  await Promise.all(
+    files.map(async (f) => JSON.parse(await readFile(new URL(`../data/${f}`, import.meta.url), "utf8")))
+  )
+).flat();
 
 await mongoose.connect(process.env.MONGODB_URI);
 

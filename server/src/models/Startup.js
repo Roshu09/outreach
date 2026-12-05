@@ -9,6 +9,8 @@ const startupSchema = new mongoose.Schema(
     city: String,
     whyWorkHere: String,
     sources: [String],
+    contactEmail: String,
+    contactSource: String,
   },
   { timestamps: true }
 );

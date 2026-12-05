@@ -1,0 +1,162 @@
+[
+  {
+    "name": "DrDroid",
+    "website": "https://drdroid.io",
+    "description": "AI agents for triaging and fixing on-call issues",
+    "sector": "DevOps",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/drdroid"
+    ],
+    "founders": [
+      {
+        "name": "Siddarth Jain",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Dipesh Mittal",
+        "role": "Founder"
+      }
+    ]
+  },
+  {
+    "name": "Clueso",
+    "website": "https://clueso.io",
+    "description": "AI product videos and documentation",
+    "sector": "AI SaaS",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/clueso"
+    ],
+    "founders": [
+      {
+        "name": "Akash Anand",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Prajwal Prakash",
+        "role": "Co-founder & CTO"
+      },
+      {
+        "name": "Neel Balar",
+        "role": "Chief Business Officer"
+      }
+    ]
+  },
+  {
+    "name": "Lab0",
+    "website": "https://lab0.ai",
+    "description": "AI agents that automate enterprise software implementations",
+    "sector": "AI infrastructure",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/lab0/jobs"
+    ],
+    "founders": [
+      {
+        "name": "Onkar Borade",
+        "role": "CEO"
+      },
+      {
+        "name": "Lakshya Gupta",
+        "role": "CTO"
+      }
+    ]
+  },
+  {
+    "name": "CORE",
+    "website": "https://getcore.me",
+    "description": "Open-source AI personal assistant",
+    "sector": "AI SaaS",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/heysol"
+    ],
+    "founders": [
+      {
+        "name": "Manik Aggarwal",
+        "role": "Founder"
+      },
+      {
+        "name": "Manoj Koncha",
+        "role": "Founder"
+      }
+    ]
+  },
+  {
+    "name": "Peoplebox.ai",
+    "website": "https://www.peoplebox.ai",
+    "description": "AI talent platform for hiring and performance",
+    "sector": "AI SaaS",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/peoplebox"
+    ],
+    "founders": [
+      {
+        "name": "Abhinav Chugh",
+        "role": "Co-founder & CEO"
+      },
+      {
+        "name": "Alagu M",
+        "role": "Co-founder"
+      }
+    ]
+  },
+  {
+    "name": "Zoko",
+    "website": "https://www.zoko.io",
+    "description": "WhatsApp commerce for businesses",
+    "sector": "SaaS",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/zoko/jobs"
+    ],
+    "founders": [
+      {
+        "name": "Arjun Paul",
+        "role": "Founder"
+      }
+    ]
+  },
+  {
+    "name": "Writesonic",
+    "website": "https://writesonic.com",
+    "description": "Tracks and improves brand visibility in AI search",
+    "sector": "AI SaaS",
+    "city": "New Delhi",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/writesonic"
+    ],
+    "founders": [
+      {
+        "name": "Samanyou Garg",
+        "role": "Founder"
+      }
+    ]
+  },
+  {
+    "name": "Rivia.AI",
+    "website": "https://rivia.ai",
+    "description": "Interactive product demos",
+    "sector": "SaaS",
+    "city": "Bengaluru",
+    "whyWorkHere": "",
+    "sources": [
+      "https://www.ycombinator.com/companies/rivia-ai"
+    ],
+    "founders": [
+      {
+        "name": "Samay Jain",
+        "role": "Co-founder & CEO"
+      }
+    ]
+  }
+]

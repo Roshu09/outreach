@@ -26,7 +26,7 @@ export default function Matches({ apiUrl }) {
       <table className="w-full text-left text-sm">
         <thead className="border-b border-stone-200 text-stone-500">
           <tr>
-            {["Startup", "Sector", "City", "Founders"].map((h) => (
+            {["Startup", "Sector", "City", "Founders and email"].map((h) => (
               <th key={h} className="px-4 py-3 font-medium">{h}</th>
             ))}
           </tr>
@@ -42,7 +42,17 @@ export default function Matches({ apiUrl }) {
               </td>
               <td className="px-4 py-3">{s.sector}</td>
               <td className="px-4 py-3">{s.city || "Not confirmed"}</td>
-              <td className="px-4 py-3">{s.founders.map((f) => f.name).join(", ")}</td>
+              <td className="px-4 py-3">
+                {s.founders.map((f) => (
+                  <div key={f._id} className="py-0.5">
+                    {f.name}
+                    <span className="ml-2 text-stone-500">{f.email}</span>
+                    <span className={`ml-2 text-xs ${f.emailConfidence === "public" ? "text-teal-700" : "text-amber-700"}`}>
+                      {f.emailConfidence}
+                    </span>
+                  </div>
+                ))}
+              </td>
             </tr>
           ))}
         </tbody>
