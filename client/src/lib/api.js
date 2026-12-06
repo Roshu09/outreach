@@ -12,3 +12,17 @@ export async function request(url, method = "GET", body) {
 }
 
 export const STATUS = { draft: "Draft", test_sent: "Test sent", replied: "Replied", no_reply: "No reply" };
+
+export const STATUS_STYLE = {
+  draft: "bg-stone-100 text-stone-700",
+  test_sent: "bg-yellow-100 text-yellow-900",
+  replied: "bg-green-100 text-green-800",
+  no_reply: "bg-stone-200 text-stone-600",
+};
+
+export const STATUS_DOT = {
+  draft: "bg-stone-400",
+  test_sent: "bg-yellow-400",
+  replied: "bg-green-600",
+  no_reply: "bg-stone-300",
+};
