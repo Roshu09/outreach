@@ -5,7 +5,7 @@
     "description": "Open-source, OpenTelemetry-native observability platform",
     "sector": "DevOps",
     "city": "",
-    "whyWorkHere": "",
+    "whyWorkHere": "Open-source observability product, so the code and issues are public and you can contribute before you apply.",
     "sources": [
       "https://signoz.io/about-us/"
     ],
@@ -26,7 +26,7 @@
     "description": "Open-source low-code platform for internal tools",
     "sector": "Developer tools",
     "city": "Bengaluru",
-    "whyWorkHere": "",
+    "whyWorkHere": "Open-source internal-tools platform that has raised $41M (Insight Partners), with a public repo to study first.",
     "sources": [
       "https://www.insightpartners.com/ideas/appsmith-raises-41-million-to-scale-open-source-platform/"
     ],
@@ -43,7 +43,7 @@
     "description": "Open-source low-code platform for internal business tools",
     "sector": "Developer tools",
     "city": "",
-    "whyWorkHere": "",
+    "whyWorkHere": "Open-source internal-tools platform with a $15M seed round and a public codebase to contribute to.",
     "sources": [
       "https://india.entrepreneur.com/finance/tooljet-raises-15-million-in-seed-funding/412719"
     ],
@@ -60,7 +60,7 @@
     "description": "Open-source DevOps platform for Kubernetes",
     "sector": "DevOps",
     "city": "Gurugram",
-    "whyWorkHere": "",
+    "whyWorkHere": "Open-source Kubernetes DevOps platform backed by Insight Partners, a direct fit for learning Kubernetes and DevOps.",
     "sources": [
       "https://yourstory.com/2022/10/gurugram-startup-devtron-devops-platform-funding-insight-partners-kubernetes"
     ],
@@ -85,7 +85,7 @@
     "description": "Platform to deploy and manage ML and LLM applications",
     "sector": "AI infrastructure",
     "city": "Bengaluru",
-    "whyWorkHere": "",
+    "whyWorkHere": "Raised $19M to build ML and LLM deployment infrastructure, so the work sits close to AI and cloud.",
     "sources": [
       "https://www.business-standard.com/companies/start-ups/truefoundry-secures-19-million-to-transform-ai-deployment-at-scale-125020601896_1.html"
     ],
@@ -106,7 +106,7 @@
     "description": "Infrastructure that connects AI agents to business apps",
     "sector": "AI infrastructure",
     "city": "Bengaluru",
-    "whyWorkHere": "",
+    "whyWorkHere": "Raised $25M led by Lightspeed to build the layer that connects AI agents to business apps.",
     "sources": [
       "https://entrackr.com/news/agentic-ai-startup-composio-raises-25-mn-led-by-lightspeed-9525112"
     ],
@@ -127,7 +127,7 @@
     "description": "Unified observability platform for logs, traces and metrics",
     "sector": "DevOps",
     "city": "",
-    "whyWorkHere": "",
+    "whyWorkHere": "Builds observability for logs, traces and metrics, so backend and DevOps skills apply directly.",
     "sources": [
       "https://last9.io/about-us/"
     ],
@@ -148,7 +148,7 @@
     "description": "Infrastructure delivery platform for developers",
     "sector": "Cloud platform",
     "city": "Bengaluru",
-    "whyWorkHere": "",
+    "whyWorkHere": "Infrastructure delivery platform for developers, relevant if you want cloud and DevOps depth.",
     "sources": [
       "https://facets.cloud/company"
     ],
@@ -169,7 +169,7 @@
     "description": "AI-native IT service management platform",
     "sector": "AI SaaS",
     "city": "",
-    "whyWorkHere": "",
+    "whyWorkHere": "Raised $25M for an AI-native IT service management product, combining AI with enterprise SaaS.",
     "sources": [
       "https://inc42.com/buzz/enterprise-ai-startup-atomicwork-bags-funding-25-mn-to-launch-agentic-models"
     ],
@@ -186,7 +186,7 @@
     "description": "AI-based full-stack observability platform",
     "sector": "DevOps",
     "city": "",
-    "whyWorkHere": "",
+    "whyWorkHere": "Y Combinator company building AI-based full-stack observability.",
     "sources": [
       "https://www.ycombinator.com/companies/middleware"
     ],

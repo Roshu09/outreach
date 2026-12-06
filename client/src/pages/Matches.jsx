@@ -167,6 +167,11 @@ export default function Matches({ apiUrl, onWrite }) {
               <Section title="Company">
                 <p className="text-sm">{person.startup.description}</p>
                 <p className="mt-1 text-sm text-stone-500">{person.startup.sector}, {person.startup.city || "city not confirmed"}</p>
+                {person.startup.whyWorkHere && (
+                  <p className="mt-2 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-900">
+                    <span className="font-semibold">Why work here: </span>{person.startup.whyWorkHere}
+                  </p>
+                )}
                 <a href={person.startup.website} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-medium text-green-800 underline">Visit website</a>
               </Section>
               <Section title="Email">

@@ -107,7 +107,8 @@ async function aiParts(profile, person, apiKey, model) {
   const limits = { subject: 120, intro: 400, why: 350, ask: 200 };
   const parts = {};
   for (const [key, max] of Object.entries(limits)) {
-    const value = typeof out[key] === "string" ? out[key].replace(/\s+/g, " ").trim() : "";
+    // The greeting is added by code, so one the model wrote itself is removed
+    const value = typeof out[key] === "string" ? out[key].replace(/\s+/g, " ").trim().replace(/^(hi|hello|dear)\s+[^,.!]{1,40}[,!]\s*/i, "") : "";
     if (!value || /[\[\]{}]/.test(value)) throw new Error(`Bad ${key}`);
     parts[key] = value.slice(0, max);
   }

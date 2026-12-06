@@ -34,7 +34,7 @@ export default function Overview({ apiUrl, onNavigate, onWrite }) {
 
   const tiles = [
     ["Startups", startups.size, `across ${sectors.size} sectors`, ""],
-    ["Founders matched", matches.filter((m) => m.score > 0).length, `of ${matches.length} founders`, ""],
+    ["Founders ranked", matches.length, `at ${startups.size} startups, best fit first`, ""],
     ["Emails written", drafts.length, `${counts.draft} still in draft`, ""],
     ["Tests sent", tested, `${counts.replied} marked replied`, "border-yellow-200 bg-yellow-50"],
   ];

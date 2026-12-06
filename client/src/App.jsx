@@ -6,6 +6,7 @@ import Overview from "./pages/Overview.jsx";
 import Tracker from "./pages/Tracker.jsx";
 import { Avatar, Icon } from "./components/ui.jsx";
 import { request } from "./lib/api.js";
+import { completion } from "./lib/completion.js";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
@@ -24,8 +25,17 @@ const TITLES = {
   "My Profile": ["My profile", "The facts every email is built from"],
 };
 
+const savedPage = () => {
+  try {
+    const p = localStorage.getItem("page");
+    return p in TITLES ? p : "Overview";
+  } catch {
+    return "Overview";
+  }
+};
+
 export default function App() {
-  const [page, setPage] = useState("Overview");
+  const [page, setPage] = useState(savedPage);
   const [draftFor, setDraftFor] = useState(null);
   const [problem, setProblem] = useState("");
   const [profile, setProfile] = useState(null);
@@ -59,13 +69,24 @@ export default function App() {
   const go = (name) => {
     setDraftFor(null);
     setPage(name);
+    try {
+      localStorage.setItem("page", name);
+    } catch {
+      /* private mode: the page is simply not remembered */
+    }
   };
   const write = (id) => {
     setDraftFor(id);
     setPage("Drafts");
+    try {
+      localStorage.setItem("page", "Drafts");
+    } catch {
+      /* ignore */
+    }
   };
 
   const first = profile?.name?.split(/\s+/)[0];
+  const progress = completion(profile);
   const [title, subtitle] = TITLES[page];
   const heading = page === "Overview" && first ? `Welcome back, ${first}` : title;
   const nav = (active) =>
@@ -108,8 +129,11 @@ export default function App() {
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold">{profile?.name || "Add your profile"}</span>
             <span className="flex items-center gap-1.5 text-xs text-green-900">
-              <span className={`h-1.5 w-1.5 rounded-full ${profile ? "bg-green-600" : "bg-yellow-400"}`} />
-              {profile ? `${profile.skills?.length || 0} skills saved` : "Not set up yet"}
+              <span className={`h-1.5 w-1.5 rounded-full ${progress.done === progress.total ? "bg-green-600" : "bg-yellow-400"}`} />
+              {profile ? `Profile ${progress.percent}% complete` : "Not set up yet"}
+            </span>
+            <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-green-100">
+              <span className="block h-full rounded-full bg-green-600" style={{ width: `${progress.percent}%` }} />
             </span>
           </span>
         </button>

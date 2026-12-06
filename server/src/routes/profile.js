@@ -35,6 +35,12 @@ router.post("/extract", limit, upload.single("cv"), async (req, res) => {
     try {
       const pdf = await getDocumentProxy(new Uint8Array(req.file.buffer));
       cvText = (await extractText(pdf, { mergePages: false })).text.join("\n");
+      // Hyperlinks behind words such as "Live demo" are not in the text, so read them from the page
+      const urls = new Set();
+      for (let n = 1; n <= Math.min(pdf.numPages, 3); n++) {
+        for (const a of await (await pdf.getPage(n)).getAnnotations()) if (/^https?:/i.test(a.url || "")) urls.add(a.url);
+      }
+      if (urls.size) cvText += `\n\nLinks in the CV:\n${[...urls].slice(0, 20).join("\n")}`;
     } catch {
       return res.status(400).json({ error: "Could not read that file. Upload a PDF." });
     }
@@ -45,6 +51,10 @@ router.post("/extract", limit, upload.single("cv"), async (req, res) => {
 
   // The file and its raw text are not stored, only the extracted facts
   const facts = await extractProfile(cvText, answers);
+  // Never overwrite projects or links the user already saved
+  const saved = await Profile.findOne({ clientId: req.clientId }).lean();
+  if (saved?.projects?.length) delete facts.projects;
+  if (saved?.links?.length) delete facts.links;
   const profile = await Profile.findOneAndUpdate({ clientId: req.clientId }, facts, {
     upsert: true,
     returnDocument: "after",

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { clientId } from "../lib/clientId.js";
 import { toast } from "../lib/toast.js";
+import { completion } from "../lib/completion.js";
 
 const LISTS = [
   ["education", "Education"],
@@ -41,6 +42,8 @@ export default function Profile({ apiUrl, onProfile }) {
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [snapshot, setSnapshot] = useState("");
+  const [savedAt, setSavedAt] = useState(null);
 
   async function call(path, options = {}) {
     const res = await fetch(`${apiUrl}/api/profile${path}`, {
@@ -54,7 +57,12 @@ export default function Profile({ apiUrl, onProfile }) {
 
   useEffect(() => {
     call("")
-      .then((p) => p && setForm(toForm(p)))
+      .then((p) => {
+        if (!p) return;
+        const f = toForm(p);
+        setForm(f);
+        setSnapshot(JSON.stringify(f));
+      })
       .catch(() => setError("Could not load your profile."));
   }, []);
 
@@ -63,7 +71,10 @@ export default function Profile({ apiUrl, onProfile }) {
     setError("");
     try {
       const profile = await task();
-      setForm(toForm(profile));
+      const f = toForm(profile);
+      setForm(f);
+      setSnapshot(JSON.stringify(f));
+      setSavedAt(new Date());
       onProfile?.(profile);
       toast(done);
     } catch (err) {
@@ -78,7 +89,7 @@ export default function Profile({ apiUrl, onProfile }) {
     const body = new FormData();
     if (file) body.append("cv", file);
     body.append("answers", answers);
-    run(() => call("/extract", { method: "POST", body }), "Facts extracted. Check them, then save.");
+    run(() => call("/extract", { method: "POST", body }), "Facts extracted and saved. Check them and edit anything.");
   }
 
   const put = (body) =>
@@ -108,6 +119,15 @@ export default function Profile({ apiUrl, onProfile }) {
     body.projects = form.projects.split("\n").map(parseProject).filter((p) => p.name);
     run(() => put(body), "Profile saved");
   }
+
+  // Same shape the server will store, so the checklist matches what a save would keep
+  const live = form && {
+    ...form,
+    ...Object.fromEntries(LISTS.map(([key]) => [key, form[key].split("\n").map((s) => s.trim()).filter(Boolean)])),
+    projects: form.projects.split("\n").map(parseProject).filter((p) => p.name),
+  };
+  const progress = completion(live);
+  const dirty = form && JSON.stringify(form) !== snapshot;
 
   return (
     <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
@@ -144,6 +164,24 @@ export default function Profile({ apiUrl, onProfile }) {
             <h2 className="font-semibold">What we extracted</h2>
             <p className="mt-1 text-sm text-stone-500">Correct anything that is wrong. Matches and emails use exactly this.</p>
           </div>
+          <div className="rounded-lg border border-green-100 bg-green-50/60 p-4">
+            <div className="flex items-center justify-between text-sm">
+              <span className="font-semibold text-green-900">Profile {progress.percent}% complete</span>
+              <span className="tabular-nums text-green-800">{progress.done}/{progress.total} sections</span>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-green-100">
+              <div className="h-full rounded-full bg-green-600 transition-all" style={{ width: `${progress.percent}%` }} />
+            </div>
+            {progress.missing.length > 0 ? (
+              <p className="mt-2 text-xs text-stone-600">
+                Still empty: {progress.missing.map((m) => (
+                  <span key={m} className="mr-1.5 inline-block rounded-full bg-yellow-100 px-2 py-0.5 font-medium text-yellow-900">{m}</span>
+                ))}
+              </p>
+            ) : (
+              <p className="mt-2 text-xs text-green-900">Every section is filled. Emails will use all of it.</p>
+            )}
+          </div>
           {form.method === "basic" && (
             <p className="rounded-lg bg-yellow-50 px-3 py-2 text-sm text-yellow-900">Basic keyword extraction was used. Review carefully.</p>
           )}
@@ -173,8 +211,17 @@ export default function Profile({ apiUrl, onProfile }) {
               className={input}
             />
           </label>
-          <p className="text-xs text-stone-500">Emails mention the two projects closest to each company. Only what you write here is used.</p>
-          <button disabled={busy} className={primary}>Save profile</button>
+          <p className="text-xs text-stone-500">Emails mention the two projects closest to each company. Uploading a CV fills this in for you; check it, since only what is here is used.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <button disabled={busy || !dirty} className={primary}>
+              {busy ? "Saving..." : dirty ? "Save profile" : "Saved"}
+            </button>
+            {dirty ? (
+              <span className="text-sm text-yellow-800">You have unsaved changes</span>
+            ) : savedAt ? (
+              <span className="text-sm text-green-800">Saved at {savedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+            ) : null}
+          </div>
         </form>
       ) : (
         <div className={`${card} text-sm text-stone-500`}>Your extracted facts will appear here.</div>
