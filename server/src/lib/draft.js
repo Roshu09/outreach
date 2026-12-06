@@ -52,10 +52,23 @@ export function assemble(profile, person, parts) {
   return out.join("\n");
 }
 
+// The subject is built by code from the role the person is looking for, so it always says what the email is about
+export function subjectFor(profile, startup) {
+  let role = (profile.lookingFor || "")
+    .replace(/^\s*(looking for|seeking|open to)\s+/i, "")
+    .replace(/^\s*(an?|the)\s+/i, "")
+    .replace(/\b(roles?|positions?|opportunit(y|ies)|jobs?)\b/gi, "")
+    .replace(/\s*\/\s*/g, " / ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!role) role = "Software";
+  if (!/\b(developer|engineer|intern|internship)\b/i.test(role)) role += " developer";
+  return `${role.charAt(0).toUpperCase() + role.slice(1)} interested in ${startup.name}`.slice(0, 90);
+}
+
 export function templateParts(profile, person) {
   const { startup } = person;
   return {
-    subject: `Interested in working with ${startup.name}`,
     intro: `I'm ${profile.name || "a developer"}${profile.lookingFor ? `, looking for ${lowerFirst(profile.lookingFor)}` : ""}.`,
     why: `I came across ${startup.name} (${startup.description}) and I would like to contribute to what you are building.`,
     ask: "Would you be open to a 15-minute call?",
@@ -87,8 +100,7 @@ async function aiParts(profile, person, apiKey, model) {
           role: "system",
           content:
             "You write three short parts of a cold email from a developer to a startup founder. " +
-            'Reply with JSON only: {"subject": "...", "intro": "...", "why": "...", "ask": "..."}. ' +
-            "subject: under 8 words, names the company. " +
+            'Reply with JSON only: {"intro": "...", "why": "...", "ask": "..."}. ' +
             "intro: exactly two short sentences saying who the sender is and what they build or look for. " +
             "Do not mention a university or college. Do not list skills or projects, they are added separately. " +
             "If a past company entry says intern or internship, say interned there. Otherwise do not call it a job. " +
@@ -104,7 +116,7 @@ async function aiParts(profile, person, apiKey, model) {
   });
   if (!res.ok) throw new Error(`Groq returned ${res.status}`);
   const out = JSON.parse((await res.json()).choices[0].message.content);
-  const limits = { subject: 120, intro: 400, why: 350, ask: 200 };
+  const limits = { intro: 400, why: 350, ask: 200 };
   const parts = {};
   for (const [key, max] of Object.entries(limits)) {
     // The greeting is added by code, so one the model wrote itself is removed
@@ -128,5 +140,5 @@ export async function writeDraft(profile, person) {
     }
   }
   parts = parts || templateParts(profile, person);
-  return { subject: parts.subject, body: assemble(profile, person, parts), method };
+  return { subject: subjectFor(profile, person.startup), body: assemble(profile, person, parts), method };
 }

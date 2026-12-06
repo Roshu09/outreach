@@ -56,6 +56,27 @@ export function keepGrounded(profile, source) {
   return out;
 }
 
+const HEADING = /^(education|experience|work experience|skills|technical skills|certifications?|achievements?|positions? of responsibility|internships?|summary|profile|extra.?curricular|links?|languages|interests)\s*:?$/i;
+
+// Reads the "Projects" section of a CV without AI: a short title line followed by bullet lines
+export function basicProjects(text) {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const start = lines.findIndex((l) => /^(personal |academic |key )?projects?\s*:?$/i.test(l));
+  if (start < 0) return [];
+  const found = [];
+  for (let i = start + 1; i < lines.length && found.length < 4; i++) {
+    const line = lines[i];
+    if (HEADING.test(line)) break;
+    if (/^[•●▪◦\-–*]/.test(line) || line.length > 90) continue;
+    const [name, ...rest] = line.split(/\s*[|–—:]\s*|\s+-\s+/);
+    if (name.length < 2 || name.length > 60) continue;
+    const link = line.match(/https?:\/\/\S+|\b[\w-]+\.(?:space|app|dev|io|com|in|ai)(?:\/\S*)?/i)?.[0] || "";
+    const bullet = lines[i + 1]?.match(/^[•●▪◦\-–*]\s*(.+)$/)?.[1] || "";
+    found.push({ name: name.replace(/[()]/g, "").trim(), summary: bullet || rest.filter((r) => r !== link).join(", "), link });
+  }
+  return found;
+}
+
 // Used when there is no API key or the AI call fails
 export function basicExtract(text) {
   const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
@@ -68,6 +89,7 @@ export function basicExtract(text) {
     education: lines.filter((l) => /\b(MCA|BCA|B\.?Tech|M\.?Tech|B\.?Sc|MBA|University|Institute|College)\b/i.test(l)),
     companies: lines.filter((l) => /\b(Limited|Ltd|Pvt|Technologies|Labs|Inc)\b/i.test(l)),
     skills: SKILLS.filter(has),
+    projects: basicProjects(text),
     links: [...new Set(text.match(/(?:https?:\/\/)?(?:www\.)?(?:github\.com|linkedin\.com\/in)\/[\w.-]+/gi) || [])],
   });
 }
@@ -109,7 +131,10 @@ export async function extractProfile(cvText, answers) {
   if (key) {
     try {
       const profile = await aiExtract(source, key, process.env.GROQ_MODEL || "openai/gpt-oss-20b");
-      return { ...keepGrounded(profile, source), method: "ai" };
+      const out = { ...keepGrounded(profile, source), method: "ai" };
+      // The model sometimes returns no projects, so fall back to reading the Projects section
+      if (!out.projects?.length) out.projects = clean({ projects: basicProjects(source) }).projects;
+      return out;
     } catch (err) {
       console.warn("AI extraction failed:", err.message);
     }
