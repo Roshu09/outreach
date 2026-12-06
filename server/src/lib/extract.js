@@ -17,11 +17,28 @@ const toList = (value) =>
     ? [...new Set(value.filter((v) => typeof v === "string").map((v) => v.trim()).filter(Boolean))].slice(0, 30)
     : [];
 
+const isUrl = (s) => /^https?:\/\/\S+$/i.test(s);
+
+const toProjects = (value) =>
+  Array.isArray(value)
+    ? value
+        .filter((p) => p && typeof p.name === "string" && p.name.trim())
+        .slice(0, 6)
+        .map((p) => ({
+          name: p.name.trim().slice(0, 80),
+          summary: typeof p.summary === "string" ? p.summary.trim().slice(0, 160) : "",
+          link: typeof p.link === "string" && isUrl(p.link.trim()) ? p.link.trim().slice(0, 200) : "",
+        }))
+    : [];
+
 export function clean(data) {
   const out = Object.fromEntries(LIST_FIELDS.map((f) => [f, toList(data?.[f])]));
   for (const f of ["name", "location", "lookingFor"]) {
     out[f] = typeof data?.[f] === "string" ? data[f].trim().slice(0, 200) : "";
   }
+  // Projects and links are typed by the user, so they are only touched when sent
+  if (data?.projects !== undefined) out.projects = toProjects(data.projects);
+  if (data?.links !== undefined) out.links = toList(data.links).map((l) => l.slice(0, 120));
   return out;
 }
 
@@ -79,7 +96,7 @@ export async function extractProfile(cvText, answers) {
   const key = process.env.GROQ_API_KEY;
   if (key) {
     try {
-      const profile = await aiExtract(source, key, process.env.GROQ_MODEL || "openai/gpt-oss-20b");
+      const { projects, links, ...profile } = await aiExtract(source, key, process.env.GROQ_MODEL || "openai/gpt-oss-20b");
       return { ...keepGrounded(profile, source), method: "ai" };
     } catch (err) {
       console.warn("AI extraction failed:", err.message);

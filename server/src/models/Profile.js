@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+const projectSchema = new mongoose.Schema({ name: String, summary: String, link: String }, { _id: false });
+
 const profileSchema = new mongoose.Schema(
   {
     clientId: { type: String, required: true, unique: true },
@@ -8,6 +10,8 @@ const profileSchema = new mongoose.Schema(
     companies: [String],
     skills: [String],
     interests: [String],
+    projects: [projectSchema],
+    links: [String],
     location: String,
     lookingFor: String,
     method: { type: String, enum: ["ai", "basic"] },

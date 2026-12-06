@@ -7,7 +7,9 @@ const LISTS = [
   ["companies", "Past companies"],
   ["skills", "Skills"],
   ["interests", "Interests"],
+  ["links", "Links"],
 ];
+const PLACEHOLDERS = { links: "github.com/yourname\nlinkedin.com/in/yourname" };
 const TEXTS = [
   ["name", "Name"],
   ["location", "Location"],
@@ -17,8 +19,17 @@ const TEXTS = [
 // Lists are edited as one item per line
 const toForm = (p) => ({
   ...p,
+  projects: (p.projects || []).map((x) => [x.name, x.summary, x.link].filter(Boolean).join(" | ")).join("\n"),
   ...Object.fromEntries(LISTS.map(([key]) => [key, (p[key] || []).join("\n")])),
 });
+
+// "Name | what it does | https://link" becomes a project
+function parseProject(line) {
+  const [name = "", a = "", b = ""] = line.split("|").map((s) => s.trim());
+  const isLink = (s) => /^https?:\/\//i.test(s);
+  const link = isLink(b) ? b : isLink(a) ? a : "";
+  return { name, summary: link === a ? "" : a, link };
+}
 
 const card = "rounded-xl border border-green-100 bg-white p-6";
 const input = "mt-1.5 w-full rounded-lg border border-green-200 bg-white px-3 py-2 text-sm font-normal placeholder:text-stone-400 focus:border-green-600";
@@ -94,6 +105,7 @@ export default function Profile({ apiUrl, onProfile }) {
     e.preventDefault();
     const body = { ...form };
     for (const [key] of LISTS) body[key] = form[key].split("\n");
+    body.projects = form.projects.split("\n").map(parseProject).filter((p) => p.name);
     run(() => put(body), "Profile saved");
   }
 
@@ -147,10 +159,21 @@ export default function Profile({ apiUrl, onProfile }) {
             {LISTS.map(([key, label]) => (
               <label key={key} className="block text-sm font-medium">
                 {label} <span className="font-normal text-stone-500">(one per line)</span>
-                <textarea rows={5} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className={input} />
+                <textarea rows={5} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} placeholder={PLACEHOLDERS[key]} className={input} />
               </label>
             ))}
           </div>
+          <label className="block text-sm font-medium">
+            Projects <span className="font-normal text-stone-500">(one per line: Name | what it does | link)</span>
+            <textarea
+              rows={4}
+              value={form.projects}
+              onChange={(e) => setForm({ ...form, projects: e.target.value })}
+              placeholder="My project | One line on what it does | https://example.com"
+              className={input}
+            />
+          </label>
+          <p className="text-xs text-stone-500">Emails mention the two projects closest to each company. Only what you write here is used.</p>
           <button disabled={busy} className={primary}>Save profile</button>
         </form>
       ) : (
