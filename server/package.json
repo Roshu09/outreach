@@ -6,7 +6,8 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "seed": "node src/scripts/seed.js",
-    "emails": "node src/scripts/findEmails.js"
+    "emails": "node src/scripts/findEmails.js",
+    "cvtest": "node src/scripts/cvtest.js"
   },
   "engines": {
     "node": ">=22.12"

@@ -3,11 +3,13 @@ import { resolveMx } from "node:dns/promises";
 import mongoose from "mongoose";
 import Startup from "../models/Startup.js";
 import Founder from "../models/Founder.js";
-import { belongsTo, disallowedPaths, domainOf, extractEmails, guessEmail } from "../lib/email.js";
+import { domainOf } from "../lib/email.js";
+import { crawlSite } from "../lib/crawl.js";
+import { assign, companyHits, priorOrder } from "../lib/discovery.js";
 
-const PAGES = ["/", "/about", "/about-us", "/contact"];
 const headers = { "User-Agent": "StartupOutreachStudentProject/1.0" };
 const get = (url) => fetch(url, { headers, signal: AbortSignal.timeout(8000) });
+const pause = () => new Promise((resolve) => setTimeout(resolve, 400));
 
 async function hasMx(domain) {
   try {
@@ -17,63 +19,47 @@ async function hasMx(domain) {
   }
 }
 
-// Reads a few public pages, only where robots.txt allows it
-async function publicEmails(website, domain) {
-  const found = new Map(); // email -> page it was seen on
-  try {
-    const origin = new URL(website).origin;
-    const res = await get(`${origin}/robots.txt`);
-    if (!res.ok && res.status !== 404) return found;
-    const blocked = res.ok ? disallowedPaths(await res.text()) : [];
-    for (const path of PAGES) {
-      if (blocked.some((rule) => path.startsWith(rule))) continue;
-      const page = await get(origin + path).catch(() => null);
-      if (!page?.ok) continue;
-      for (const email of extractEmails(await page.text(), domain)) {
-        if (!found.has(email)) found.set(email, origin + path);
-      }
-    }
-  } catch (err) {
-    console.warn(`  could not read ${website}: ${err.message}`);
-  }
-  return found;
-}
-
 await mongoose.connect(process.env.MONGODB_URI);
-const totals = { public: 0, guessed: 0, unknown: 0 };
 const started = Date.now();
 
+// Pass 1: read every company's public pages and note which address formats they use
+const sites = [];
 for (const startup of await Startup.find()) {
   const domain = domainOf(startup.website);
-  const mx = await hasMx(domain);
-  const emails = await publicEmails(startup.website, domain);
-  const founders = await Founder.find({ startup: startup._id });
+  const [mx, crawl, founders] = await Promise.all([
+    hasMx(domain),
+    crawlSite(startup.website, domain, get, pause),
+    Founder.find({ startup: startup._id }),
+  ]);
+  const hits = companyHits(founders, crawl.emails);
+  sites.push({ startup, domain, mx, ...crawl, founders, hits });
+  console.log(`${startup.name}: MX ${mx ? "yes" : "no"}, ${crawl.emails.size} address(es), ${crawl.social.length} profile link(s), ${hits.length} founder address(es)`);
+}
 
-  for (const founder of founders) {
+// Formats seen across all companies decide the order we try them where a company shows nothing
+const order = priorOrder(sites.flatMap((s) => s.hits));
+console.log("Format order learned from all companies:", order.join(", "));
+
+// Pass 2: decide what to store for each founder
+const totals = { public: 0, inferred: 0, guessed: 0, unknown: 0, linkedin: 0, twitter: 0 };
+for (const site of sites) {
+  for (const founder of site.founders) {
     // Never overwrite an address already confirmed as public
-    if (founder.emailConfidence !== "public") {
-      const match = [...emails.keys()].find((e) => belongsTo(e, founder.name));
-      if (match) {
-        Object.assign(founder, { email: match, emailSource: emails.get(match), emailConfidence: "public" });
-      } else if (mx) {
-        Object.assign(founder, {
-          email: guessEmail(founder.name, domain),
-          emailSource: "firstname@domain pattern, domain has MX",
-          emailConfidence: "guessed",
-        });
-      } else {
-        Object.assign(founder, { email: "", emailSource: "", emailConfidence: "unknown" });
-      }
+    if (founder.emailConfidence === "public" && founder.email) {
+      totals.public++;
+    } else {
+      const result = assign({ founder, domain: site.domain, hasMx: site.mx, hits: site.hits, social: site.social, order });
+      founder.set(result);
       await founder.save();
+      totals[founder.emailConfidence]++;
     }
-    totals[founder.emailConfidence]++;
+    if (founder.linkedin) totals.linkedin++;
+    if (founder.twitter) totals.twitter++;
   }
-
-  const shared = [...emails.keys()].find((e) => !founders.some((f) => belongsTo(e, f.name)));
-  startup.contactEmail = shared || "";
-  startup.contactSource = shared ? emails.get(shared) : "";
-  await startup.save();
-  console.log(`${startup.name}: MX ${mx ? "yes" : "no"}, ${emails.size} public address(es)`);
+  const shared = [...site.emails.keys()].find((e) => !site.hits.some((h) => h.email === e));
+  site.startup.contactEmail = shared || "";
+  site.startup.contactSource = shared ? site.emails.get(shared) : "";
+  await site.startup.save();
 }
 
 console.log("Founders:", totals, `in ${Math.round((Date.now() - started) / 1000)}s`);

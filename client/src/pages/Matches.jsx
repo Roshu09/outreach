@@ -5,6 +5,7 @@ import { Avatar, CHECK, Icon, ScorePill } from "../components/ui.jsx";
 const card = "rounded-xl border border-green-100 bg-white";
 const CONF = {
   public: ["Public", "bg-green-100 text-green-800"],
+  inferred: ["Inferred", "bg-lime-100 text-lime-900"],
   guessed: ["Guessed", "bg-yellow-100 text-yellow-900"],
   unknown: ["Unknown", "bg-stone-100 text-stone-600"],
 };
@@ -22,8 +23,11 @@ function EmailBlock({ person }) {
   const [label, style] = CONF[person.emailConfidence] || CONF.unknown;
   const note = {
     public: "Found on a public company page.",
-    guessed: "Guessed from the firstname@domain pattern. The domain accepts mail, but this mailbox is not verified.",
+    inferred: "Built in the format this company already uses for a published address. The domain accepts mail, but this mailbox is not verified.",
+    guessed: "Built in the most common startup format. The domain accepts mail, but this mailbox is not verified.",
   }[person.emailConfidence] || "No address found.";
+  const others = (person.emailCandidates || []).slice(1);
+  const domain = person.email?.split("@")[1];
   return (
     <div>
       <div className="flex flex-wrap items-center gap-2">
@@ -35,6 +39,30 @@ function EmailBlock({ person }) {
         <a href={person.emailSource} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm font-medium text-green-800 underline">
           See where it was found
         </a>
+      )}
+      {person.emailConfidence === "inferred" && person.emailSource && (
+        <p className="mt-1 text-sm text-stone-500">{person.emailSource}</p>
+      )}
+      {others.length > 0 && (
+        <p className="mt-2 text-sm text-stone-500">
+          Other likely formats:{" "}
+          {others.map((c) => (
+            <span key={c.pattern} className="mr-1.5 inline-block rounded bg-stone-100 px-1.5 py-0.5 font-mono text-xs text-stone-700">
+              {c.pattern}@{domain}
+            </span>
+          ))}
+        </p>
+      )}
+      {(person.linkedin || person.twitter) && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-sm text-stone-500">Or reach them on</span>
+          {person.linkedin && (
+            <a href={person.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-green-200 px-3 py-1 text-sm font-medium text-green-800 hover:bg-green-50">LinkedIn</a>
+          )}
+          {person.twitter && (
+            <a href={person.twitter} target="_blank" rel="noreferrer" className="rounded-full border border-green-200 px-3 py-1 text-sm font-medium text-green-800 hover:bg-green-50">X</a>
+          )}
+        </div>
       )}
     </div>
   );

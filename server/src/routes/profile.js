@@ -1,6 +1,6 @@
 import { Router } from "express";
 import multer from "multer";
-import { extractText, getDocumentProxy } from "unpdf";
+import { readPdfText } from "../lib/pdf.js";
 import Profile from "../models/Profile.js";
 import { clean, extractProfile } from "../lib/extract.js";
 
@@ -33,14 +33,7 @@ router.post("/extract", limit, upload.single("cv"), async (req, res) => {
   let cvText = "";
   if (req.file) {
     try {
-      const pdf = await getDocumentProxy(new Uint8Array(req.file.buffer));
-      cvText = (await extractText(pdf, { mergePages: false })).text.join("\n");
-      // Hyperlinks behind words such as "Live demo" are not in the text, so read them from the page
-      const urls = new Set();
-      for (let n = 1; n <= Math.min(pdf.numPages, 3); n++) {
-        for (const a of await (await pdf.getPage(n)).getAnnotations()) if (/^https?:/i.test(a.url || "")) urls.add(a.url);
-      }
-      if (urls.size) cvText += `\n\nLinks in the CV:\n${[...urls].slice(0, 20).join("\n")}`;
+      cvText = await readPdfText(req.file.buffer);
     } catch {
       return res.status(400).json({ error: "Could not read that file. Upload a PDF." });
     }

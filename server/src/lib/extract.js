@@ -132,8 +132,17 @@ export async function extractProfile(cvText, answers) {
     try {
       const profile = await aiExtract(source, key, process.env.GROQ_MODEL || "openai/gpt-oss-20b");
       const out = { ...keepGrounded(profile, source), method: "ai" };
-      // The model sometimes returns no projects, so fall back to reading the Projects section
-      if (!out.projects?.length) out.projects = clean({ projects: basicProjects(source) }).projects;
+      // If the model leaves a part empty, fill it from the keyword reader so a whole CV never comes back blank
+      const basic = basicExtract(source);
+      const filled = [];
+      for (const field of ["name", "education", "companies", "skills", "projects", "links"]) {
+        const empty = Array.isArray(out[field]) ? !out[field].length : !out[field];
+        if (empty && basic[field]?.length) {
+          out[field] = basic[field];
+          filled.push(field);
+        }
+      }
+      if (filled.length) console.warn("AI left these empty, filled from keyword reader:", filled.join(", "));
       return out;
     } catch (err) {
       console.warn("AI extraction failed:", err.message);

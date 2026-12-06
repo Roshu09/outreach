@@ -9,7 +9,11 @@ const founderSchema = new mongoose.Schema(
     backgroundSource: String,
     email: String,
     emailSource: String,
-    emailConfidence: { type: String, enum: ["unknown", "guessed", "public"], default: "unknown" },
+    emailConfidence: { type: String, enum: ["unknown", "guessed", "inferred", "public"], default: "unknown" },
+    emailCandidates: [{ _id: false, pattern: String, email: String }],
+    linkedin: String,
+    twitter: String,
+    socialSource: String,
   },
   { timestamps: true }
 );
