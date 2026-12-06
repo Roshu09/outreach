@@ -18,11 +18,11 @@ const NAV = [
 ];
 
 const TITLES = {
-  Overview: ["Overview", "Your outreach at a glance"],
-  Matches: ["Matches", "Founders ranked by how well they fit your background"],
-  Drafts: ["Drafts", "Review and test each email before it goes anywhere"],
-  Tracker: ["Tracker", "Every conversation in one place"],
-  "My Profile": ["My profile", "The facts every email is built from"],
+  Overview: ["Overview", "Your outreach at a glance", "Your outreach"],
+  Matches: ["Matches", "Founders ranked by how well they fit your background", "Who to write to"],
+  Drafts: ["Drafts", "Review and test each email before it goes anywhere", "What to send"],
+  Tracker: ["Tracker", "Every conversation in one place", "What happened"],
+  "My Profile": ["My profile", "The facts every email is built from", "About you"],
 };
 
 const savedPage = () => {
@@ -87,8 +87,8 @@ export default function App() {
 
   const first = profile?.name?.split(/\s+/)[0];
   const progress = completion(profile);
-  const [title, subtitle] = TITLES[page];
-  const heading = page === "Overview" && first ? `Welcome back, ${first}` : title;
+  const [title, subtitle, eyebrow] = TITLES[page];
+  const heading = page === "Overview" && first ? <>Welcome back, <em className="font-semibold not-italic text-green-700">{first}</em></> : title;
   const nav = (active) =>
     `relative flex shrink-0 items-center gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm md:w-full ${
       active ? "bg-green-50 font-semibold text-green-800" : "text-stone-600 hover:bg-green-50/60"
@@ -142,8 +142,12 @@ export default function App() {
       <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-8">
         <div className="mx-auto max-w-6xl">
           <header className="mb-6">
-            <h1 className="text-2xl font-bold tracking-tight">{heading}</h1>
-            <p className="mt-1 text-sm text-stone-500">{subtitle}</p>
+            <p className="mb-1.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-green-800">
+              <span className="h-px w-6 bg-yellow-400" />
+              {eyebrow}
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-stone-900">{heading}</h1>
+            <p className="mt-1.5 text-sm text-stone-500">{subtitle}</p>
           </header>
           {problem && <p className="mb-4 rounded-lg bg-yellow-50 px-4 py-2.5 text-sm text-yellow-900">{problem}</p>}
 

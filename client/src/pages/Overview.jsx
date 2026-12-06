@@ -32,8 +32,19 @@ export default function Overview({ apiUrl, onNavigate, onWrite }) {
   const finished = steps.filter((s) => s.done).length;
   const next = steps.find((s) => !s.done);
 
+  // How much of the data behind the matches is solid, shown rather than claimed
+  const people = matches;
+  const confidence = [
+    ["public", "Public", "bg-green-700"],
+    ["inferred", "Inferred", "bg-lime-500"],
+    ["guessed", "Guessed", "bg-yellow-400"],
+    ["unknown", "None", "bg-stone-300"],
+  ].map(([key, label, dot]) => ({ key, label, dot, n: people.filter((p) => (p.emailConfidence || "unknown") === key).length }));
+  const withBackground = people.filter((p) => p.background?.length).length;
+  const withProfiles = people.filter((p) => p.linkedin || p.twitter).length;
+
   const tiles = [
-    ["Startups", startups.size, `across ${sectors.size} sectors`, ""],
+    ["Startups", startups.size, `across ${sectors.size} ${sectors.size === 1 ? "sector" : "sectors"}`, ""],
     ["Founders ranked", matches.length, `at ${startups.size} startups, best fit first`, ""],
     ["Emails written", drafts.length, `${counts.draft} still in draft`, ""],
     ["Tests sent", tested, `${counts.replied} marked replied`, "border-yellow-200 bg-yellow-50"],
@@ -78,12 +89,44 @@ export default function Overview({ apiUrl, onNavigate, onWrite }) {
       <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {tiles.map(([label, value, caption, accent]) => (
           <div key={label} className={`rounded-xl border p-4 ${accent || "border-green-100 bg-white"}`}>
-            <dt className="text-sm text-stone-500">{label}</dt>
-            <dd className="mt-1 text-3xl font-bold tabular-nums text-green-900">{value}</dd>
+            <dt className="text-xs font-medium uppercase tracking-wide text-stone-500">{label}</dt>
+            <dd className="mt-1.5 text-4xl font-bold tabular-nums tracking-tight text-green-900">{value}</dd>
             <p className="mt-1 text-xs text-stone-500">{caption}</p>
           </div>
         ))}
       </dl>
+
+      <section className={`${card} p-5`}>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-green-800">The data behind the matches</p>
+        <div className="mt-3 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div>
+            <p className="text-sm font-semibold">How sure we are about each founder email</p>
+            <div className="mt-2.5 flex h-3 overflow-hidden rounded-full bg-stone-100" role="img" aria-label="Founder email confidence">
+              {confidence.map((c) => c.n > 0 && <div key={c.key} className={c.dot} style={{ width: `${(c.n / people.length) * 100}%` }} />)}
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm">
+              {confidence.map((c) => (
+                <li key={c.key} className="flex items-center gap-2">
+                  <span className={`h-2 w-2 rounded-full ${c.dot}`} />
+                  <span className="text-stone-600">{c.label}</span>
+                  <span className="font-semibold tabular-nums">{c.n}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-stone-500">Public means published on the company's own page. Inferred and guessed addresses are not mailbox-verified.</p>
+          </div>
+          <dl className="grid grid-cols-2 gap-4">
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-stone-500">Sourced backgrounds</dt>
+              <dd className="mt-1 text-2xl font-bold tabular-nums text-green-900">{withBackground}<span className="text-base font-medium text-stone-400"> / {people.length}</span></dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-stone-500">Public profile links</dt>
+              <dd className="mt-1 text-2xl font-bold tabular-nums text-green-900">{withProfiles}<span className="text-base font-medium text-stone-400"> / {people.length}</span></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section className={card}>
